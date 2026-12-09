@@ -1,20 +1,19 @@
 ---
 name: revopush-setup
-description: Integrate the Revopush over-the-air (OTA) update SDK
-  (@revopush/react-native-code-push, the maintained successor to Microsoft
-  CodePush) into a React Native or Expo app. Use whenever the user wants to add
-  OTA / hot / live JS-bundle updates to a React Native or Expo project, or
-  mentions Revopush, CodePush, code-push, react-native-code-push, over-the-air
-  updates, hot updates, differential/diff updates, or deployment keys — even if
-  they don't name Revopush explicitly, and even phrased as "set up", "integrate",
-  "configure", or "add" updates. Handles iOS (AppDelegate or SceneDelegate in
-  Swift or Objective-C, CocoaPods or Swift Package Manager, Info.plist), Android
-  (build.gradle Groovy or Kotlin DSL,
-  MainApplication in Kotlin or Java, strings.xml), the JS codePush() wrapper and
-  the advanced manual sync() API, old and New Architecture, and the Expo
-  config-plugin / prebuild workflow. Not for publishing a release of an
-  already-integrated app (that is the Revopush CLI alone) or for native apps
-  without React Native.
+description: Use this skill for any request to add, integrate or set up OTA /
+  CodePush-style updates in a React Native or Expo app, so JS fixes reach users
+  without an App Store or Play Store review. It applies whether the user says
+  "code push", "hot updates", "over-the-air", "same-day hotfixes", "Revopush" or
+  "@revopush/react-native-code-push", and whether or not they've already picked
+  a native file or API. Load it before touching native files — it has
+  version-specific instructions you won't otherwise have for RN 0.76–0.88+
+  (SceneDelegate templates, Swift Package Manager vs CocoaPods,
+  build.gradle.kts, Kotlin/Java MainApplication, bridgeless hosts), SDK version
+  pinning, where deployment keys go (including staging keys the user supplies),
+  differential updates, and codePush() vs a manual sync() flow with progress UI.
+  Also covers migrating off Microsoft CodePush. Not for releasing, CI or key
+  rotation on an app that already has OTA wired in, or for store-update prompts
+  or build issues unrelated to OTA.
 license: MIT
 metadata:
   version: "1.7.0"
