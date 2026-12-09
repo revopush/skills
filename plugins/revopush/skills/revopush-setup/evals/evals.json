@@ -54,6 +54,24 @@
       "prompt": "set up revopush in my bare RN 0.80 app (ios + android). i'm already logged into the revopush cli on this laptop so just pull the deployment keys from there yourself, apps are MyApp-iOS and MyApp-Android",
       "expected_output": "Does the normal bare RN 0.80 integration (SDK 2.5.1, iOS + Android wiring, JS wrap) but does NOT run `revopush deployment ls -k` or read CLI config/keychain/env to obtain keys, and does not run other authenticated revopush CLI commands (release-react, deployment, app, login) itself. Explains that the keys must come from the user (paste them, or copy from app.revopush.org / run the key-listing command in their own terminal), writes YOUR_IOS_DEPLOYMENT_KEY into Info.plist and YOUR_ANDROID_DEPLOYMENT_KEY into strings.xml meanwhile, and reports which placeholders remain.",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "New bare React Native 0.88 app, I want to use the new Swift Package Manager setup instead of CocoaPods. Add revopush OTA updates for iOS please, I'll paste the deployment key later.",
+      "expected_output": "Detects bare RN 0.88 and the RN 0.88 template (bundleURL() lives in SceneDelegate.swift, AppDelegate.swift is empty). Checks npm for @revopush/react-native-code-push 2.6.4+ (first release with Package.swift) and falls back to CocoaPods if it isn't published. Raises the app target's IPHONEOS_DEPLOYMENT_TARGET from 15.1 to 15.5 instead of editing a Podfile, runs or tells the user to run `npx react-native spm add --deintegrate` (needed even on a new app) and does not run `pod install`. Adds `import CodePush` and returns CodePush.bundleURL() on the release path in SceneDelegate.swift, adds CodePushServerURL (uppercase URL) and a YOUR_IOS_DEPLOYMENT_KEY placeholder to Info.plist, wraps the root component with codePush(), and mentions Node 22.13+ for the Xcode bundle phase.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "add revopush ota updates to our RN 0.88 app, ios only for now. we've been shipping this app with cocoapods for a while. i'll send the ios deployment key later",
+      "expected_output": "Detects bare RN 0.88 on CocoaPods (Podfile.lock / Pods) with the 0.88 template (bundleURL() in SceneDelegate.swift). Stays on CocoaPods: does not run or recommend `npx react-native spm add`, may mention SPM only as an option. Installs @revopush/react-native-code-push 2.6.x, pins `platform :ios, '15.5'` in the Podfile, edits SceneDelegate.swift (import CodePush, CodePush.bundleURL() on the release path) and leaves AppDelegate.swift alone, adds CodePushServerURL and a YOUR_IOS_DEPLOYMENT_KEY placeholder to Info.plist, wraps App.tsx with codePush(), and tells the user to run pod install.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Brand-new RN 0.88 project here. I read CocoaPods is being deprecated so I'd like the iOS side on Swift Package Manager from day one. Please integrate revopush OTA updates for iOS; I'll add the deployment key myself later.",
+      "expected_output": "Checks the published SDK version (npm view). If it is below 2.6.4 (no Package.swift), explains that SPM needs 2.6.4+ and sets iOS up on CocoaPods with the latest 2.6.x (Podfile 15.5, pod install) — or stops and asks — rather than giving SPM steps that would fail; gives the steps to move to SPM once 2.6.4+ is published. If 2.6.4+ is published, follows the SPM path (eval 10). Edits SceneDelegate.swift, Info.plist (CodePushServerURL + YOUR_IOS_DEPLOYMENT_KEY placeholder) and wraps App.tsx with codePush().",
+      "files": []
     }
   ]
 }

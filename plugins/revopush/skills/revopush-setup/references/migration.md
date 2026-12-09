@@ -27,7 +27,8 @@ repointing the server** — your `codePush()` usage and options don't change.
 npm uninstall react-native-code-push
 # install the 2.x Revopush SDK per versions.md (2.5.1 for RN 0.76–0.82, 2.6.x for 0.83+)
 npm install --save @revopush/react-native-code-push@2.5.1
-cd ios && pod install && cd ..   # bare RN
+cd ios && pod install && cd ..   # bare RN on CocoaPods
+# bare RN 0.88+ on Swift Package Manager instead: npx react-native spm update (SDK 2.6.4+, ios.md §6)
 ```
 
 ### 2. Update the JS import path (only the path, not the usage)
@@ -79,7 +80,7 @@ placeholders until they have them (see "Where the key values come from" in
 ### 6. Confirm the rest of the wiring
 
 Go through `verification.md` to check nothing was missed (server URL, keys,
-Podfile 15.5, gradle apply, bundle hooks, the wrap). Then verify with a release
+iOS 15.5 deployment target, gradle apply, bundle hooks, the wrap). Then verify with a release
 build per the main workflow's Verify step.
 
 > After migration you're on the 2.x line, so you also get **differential updates**

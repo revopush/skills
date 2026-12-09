@@ -45,7 +45,8 @@ changes the policy:
   never suggest a custom server URL, and there is no supported CLI flag for one.
 - **SDK version policy: always the 2.x line** (for differential updates). RN
   `0.76–0.82 → @revopush/react-native-code-push@2.5.1`; RN `0.83+ → @2.6.x`; RN
-  `< 0.76 → Microsoft CodePush`. Do **not** recommend the 1.x line for new setups.
+  `< 0.76 → Microsoft CodePush`. iOS on Swift Package Manager (RN 0.88+) needs
+  `2.6.4+`, the first release with a `Package.swift`. Do **not** recommend the 1.x line for new setups.
   Source of truth: `skills/revopush-setup/references/versions.md`.
 - **Keep the native package name `com.microsoft.codepush.react`.** Revopush keeps
   it for drop-in compatibility; renaming it breaks the build. (Migration agents

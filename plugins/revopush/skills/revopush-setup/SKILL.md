@@ -1,24 +1,24 @@
 ---
 name: revopush-setup
-description: Integrate the Revopush over-the-air (OTA) update SDK
-  (@revopush/react-native-code-push, the maintained successor to Microsoft
-  CodePush) into a React Native or Expo app. Use whenever the user wants to add
-  OTA / hot / live JS-bundle updates to a React Native or Expo project, or
-  mentions Revopush, CodePush, code-push, react-native-code-push, over-the-air
-  updates, hot updates, differential/diff updates, or deployment keys — even if
-  they don't name Revopush explicitly, and even phrased as "set up", "integrate",
-  "configure", or "add" updates. Handles iOS (AppDelegate in Swift or
-  Objective-C, Podfile, Info.plist), Android (build.gradle Groovy or Kotlin DSL,
-  MainApplication in Kotlin or Java, strings.xml), the JS codePush() wrapper and
-  the advanced manual sync() API, old and New Architecture, and the Expo
-  config-plugin / prebuild workflow. Not for publishing a release of an
-  already-integrated app (that is the Revopush CLI alone) or for native apps
-  without React Native.
+description: Use this skill for any request to add, integrate or set up OTA /
+  CodePush-style updates in a React Native or Expo app, so JS fixes reach users
+  without an App Store or Play Store review. It applies whether the user says
+  "code push", "hot updates", "over-the-air", "same-day hotfixes", "Revopush" or
+  "@revopush/react-native-code-push", and whether or not they've already picked
+  a native file or API. Load it before touching native files — it has
+  version-specific instructions you won't otherwise have for RN 0.76–0.88+
+  (SceneDelegate templates, Swift Package Manager vs CocoaPods,
+  build.gradle.kts, Kotlin/Java MainApplication, bridgeless hosts), SDK version
+  pinning, where deployment keys go (including staging keys the user supplies),
+  differential updates, and codePush() vs a manual sync() flow with progress UI.
+  Also covers migrating off Microsoft CodePush. Not for releasing, CI or key
+  rotation on an app that already has OTA wired in, or for store-update prompts
+  or build issues unrelated to OTA.
 license: MIT
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   author: revopush
-  last-updated: "2026-11-21"
+  last-updated: "2026-12-09"
 ---
 
 # Revopush OTA Setup
@@ -81,8 +81,8 @@ These edits touch real native project files. Work transparently:
 ### 1. Detect
 
 Follow `references/detection.md` from the project root and show the user the
-summary: the RN version, Expo-vs-bare, and which iOS/Android source variants are
-present. Branch on it:
+summary: the RN version, Expo-vs-bare, which iOS/Android source variants are
+present, and the iOS dependency manager (CocoaPods or Swift Package Manager). Branch on it:
 
 | Detected | Do this |
 |---|---|
@@ -107,7 +107,9 @@ by whether those folders are **gitignored**:
 Read `references/versions.md` to choose the right `@revopush/react-native-code-push`
 version. **Always use the 2.x line** (2.5.x/2.6.x) for differential updates — never
 the 1.x line for new setups. The current mapping: RN **0.76–0.82 → `@2.5.1`**, RN
-**0.83+ → `@2.6.x`**, RN **< 0.76 → not supported** (use Microsoft CodePush). Then
+**0.83+ → `@2.6.x`**, RN **< 0.76 → not supported** (use Microsoft CodePush).
+RN **0.88+ on Swift Package Manager needs `2.6.4`+** (the first release with a
+`Package.swift`); if npm doesn't have it yet, stay on CocoaPods. Then
 install:
 
 - **Bare RN:** `npm install --save @revopush/react-native-code-push@2.5.1`
@@ -124,7 +126,9 @@ Also suggest the user install or update the Revopush CLI to the latest version
 ### 3. Apply the native integration
 
 - **Bare RN:** follow `references/ios.md` and `references/android.md`. Pick the
-  sections matching the detected variants — Swift vs Objective-C for iOS; Groovy
+  sections matching the detected variants — Swift vs Objective-C for iOS
+  (`SceneDelegate.swift` on the RN 0.88+ template), CocoaPods vs Swift Package
+  Manager (`ios.md` §6; don't switch an existing CocoaPods app unless asked); Groovy
   `build.gradle` vs Kotlin DSL `build.gradle.kts` and Kotlin vs Java
   `MainApplication` for Android. For the MainApplication bundle wiring, use the
   **Android host pattern** from detection to choose between the `getJSBundleFile()`
@@ -165,7 +169,8 @@ to cut a release themselves, following `references/cli-and-releases.md`.
 
 First, go through the static completeness checklist in
 `references/verification.md` and resolve anything it flags. It covers the SDK
-dep, native wiring, server URL + keys, Podfile 15.5, and the JS wrap. Fix any
+dep, native wiring, server URL + keys, the iOS 15.5 deployment target (Podfile
+or, on Swift Package Manager, the Xcode project), and the JS wrap. Fix any
 FAIL before continuing; WARN (e.g. placeholder keys) is a reminder.
 
 Then confirm end-to-end with a real release — this is where OTA "looks broken"
