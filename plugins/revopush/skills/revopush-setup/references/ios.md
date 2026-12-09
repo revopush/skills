@@ -132,9 +132,13 @@ setup. Use this section instead of §3 and §5 when detection found an SPM
 project, or when the user chose SPM for an app that isn't on CocoaPods yet.
 
 **SDK version.** SPM needs `@revopush/react-native-code-push` **2.6.4 or
-later**. Check `npm view @revopush/react-native-code-push version`; if the latest
-published version is below 2.6.4, SPM isn't available yet — stay on CocoaPods
-(§3, §5) and tell the user. Without the SDK's `Package.swift` the app build fails
+later**. If the SDK is already installed, check its version and that
+`node_modules/@revopush/react-native-code-push/ios/Package.swift` exists;
+otherwise check `npm view @revopush/react-native-code-push version`. If neither
+gives you 2.6.4+, SPM isn't available yet — stay on CocoaPods (§3, §5) and tell
+the user. If the user installed a prerelease tarball that npm doesn't have,
+point out that a bare `"2.6.4"` in `package.json` won't install on CI or a fresh
+clone until it's published (use a `file:` path or their registry meanwhile). Without the SDK's `Package.swift` the app build fails
 with `Package.swift is missing for library …`.
 
 **a. Deployment target 15.5.** With no Podfile, the minimum iOS version is the

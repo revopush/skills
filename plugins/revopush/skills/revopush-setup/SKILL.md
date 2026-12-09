@@ -8,7 +8,8 @@ description: Integrate the Revopush over-the-air (OTA) update SDK
   updates, hot updates, differential/diff updates, or deployment keys — even if
   they don't name Revopush explicitly, and even phrased as "set up", "integrate",
   "configure", or "add" updates. Handles iOS (AppDelegate or SceneDelegate in
-  Swift or Objective-C, CocoaPods or Swift Package Manager, Info.plist), Android (build.gradle Groovy or Kotlin DSL,
+  Swift or Objective-C, CocoaPods or Swift Package Manager, Info.plist), Android
+  (build.gradle Groovy or Kotlin DSL,
   MainApplication in Kotlin or Java, strings.xml), the JS codePush() wrapper and
   the advanced manual sync() API, old and New Architecture, and the Expo
   config-plugin / prebuild workflow. Not for publishing a release of an

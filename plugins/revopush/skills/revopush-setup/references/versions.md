@@ -37,8 +37,8 @@ Install (bare RN), picking the row that matches the detected RN version:
 npm install --save @revopush/react-native-code-push@2.5.1
 # RN 0.83+
 npm install --save @revopush/react-native-code-push@2.6.0   # or the latest 2.6.x
-# RN 0.88+ on Swift Package Manager (needs 2.6.4+)
-npm install --save @revopush/react-native-code-push@latest   # check it's >= 2.6.4
+# RN 0.88+ on Swift Package Manager: the latest 2.6.x, which must be 2.6.4+
+npm install --save @revopush/react-native-code-push@2.6   # then confirm the installed version is >= 2.6.4
 ```
 
 For Expo, **don't** rely on `npx expo install` auto-resolving these versions
