@@ -31,10 +31,31 @@ These pick the section of `ios.md` / `android.md` to apply:
 
 | What | Where to look | Variants |
 |---|---|---|
-| iOS AppDelegate | `ios/<App>/AppDelegate.*` | `AppDelegate.swift` → Swift; `AppDelegate.mm` / `.m` → Objective-C |
+| iOS AppDelegate | `ios/<App>/AppDelegate.*`, `ios/<App>/SceneDelegate.swift` | `AppDelegate.swift` → Swift; `AppDelegate.mm` / `.m` → Objective-C. A `SceneDelegate.swift` that overrides `bundleURL()` (RN 0.88+ template) is the file to edit |
+| iOS dependency manager | see §3a | CocoaPods or Swift Package Manager |
 | Android build file | `android/app/` | `build.gradle.kts` → Kotlin DSL; `build.gradle` → Groovy |
 | Android app class | `android/app/src/main/java/**/MainApplication.*` (skip `build/`) | `.kt` → Kotlin; `.java` → Java |
 | New Architecture (informational) | `android/gradle.properties`, `app.json` | `newArchEnabled=true` / `"newArchEnabled": true` |
+
+### 3a. iOS dependency manager (CocoaPods vs Swift Package Manager)
+
+React Native 0.88+ can build iOS with Swift Package Manager instead of
+CocoaPods. Check, in this order:
+
+1. `ios/<App>.xcodeproj/project.pbxproj` contains `XCLocalSwiftPackageReference`
+   entries with `relativePath = build/generated/autolinking` (and
+   `build/xcframeworks`) → **Swift Package Manager** (`ios.md` §6). Rely on the
+   `.pbxproj`: the generated `ios/build/` folder is usually gitignored, so it may
+   be missing in a fresh clone.
+2. `ios/Podfile.lock` or `ios/Pods/` exists, or the `.xcodeproj` references
+   `Pods-<App>` → **CocoaPods** (`ios.md` §3, §5).
+3. Neither (a fresh app before `pod install`) → React Native **below 0.88**:
+   CocoaPods. **0.88+**: either works; CocoaPods is deprecated, so recommend
+   Swift Package Manager, but ask the user before switching (`ios.md` §6b
+   rewrites the Xcode project) and note SPM needs SDK 2.6.4+ (`versions.md`).
+
+Never move an existing CocoaPods app to Swift Package Manager unless the user
+asks for it.
 
 ## 4. Android host pattern
 
@@ -61,5 +82,6 @@ Architecture is on.
 | No `expo`, React Native below 0.76 | Unsupported — upgrade RN or use Microsoft CodePush |
 
 Show the user: the React Native and Expo versions, Expo-vs-bare, which native
-folders exist, the iOS and Android variants, the Android host pattern, and the
-path you will take.
+folders exist, the iOS and Android variants, the iOS dependency manager
+(CocoaPods or Swift Package Manager), the Android host pattern, and the path
+you will take.

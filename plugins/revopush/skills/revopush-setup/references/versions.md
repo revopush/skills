@@ -28,6 +28,7 @@ Native below 0.76 (see the table).
 | **< 0.76** | **Not supported by Revopush.** Use Microsoft's original `react-native-code-push` (https://github.com/microsoft/react-native-code-push), or upgrade React Native. Stop the Revopush integration. |
 | **0.76 – 0.82** | `@revopush/react-native-code-push@2.5.1` (the 2.5.x line). |
 | **0.83+** | `@revopush/react-native-code-push@2.6.x` (latest 2.6 release). |
+| **0.88+ with Swift Package Manager** | `@revopush/react-native-code-push@2.6.4` or later — the first release with a `Package.swift`. If the latest published version is lower, use CocoaPods for now (`ios.md` §6). |
 
 Install (bare RN), picking the row that matches the detected RN version:
 
@@ -36,6 +37,8 @@ Install (bare RN), picking the row that matches the detected RN version:
 npm install --save @revopush/react-native-code-push@2.5.1
 # RN 0.83+
 npm install --save @revopush/react-native-code-push@2.6.0   # or the latest 2.6.x
+# RN 0.88+ on Swift Package Manager (needs 2.6.4+)
+npm install --save @revopush/react-native-code-push@latest   # check it's >= 2.6.4
 ```
 
 For Expo, **don't** rely on `npx expo install` auto-resolving these versions
